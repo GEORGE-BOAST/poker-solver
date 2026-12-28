@@ -93,6 +93,42 @@ rules a machine can check are checked by `pnpm test`.
 - The grade after an answer is the emotional centre of the Trainer: it should be the
   clearest, best-made moment in the app.
 
+## Patterns worth learning from
+
+From a review of how the leading commercial study tool lays out the same jobs. These are
+ideas to weigh, not a look to copy: its colours, layout, wording and branding stay its own.
+
+What our current screens get wrong by comparison: many small bordered panels with headings,
+small figures, and data explained in labels and sentences. In the stronger pattern, colour
+carries the data and the number that matters is very large.
+
+- **The line is one strip.** Every seat or step is a chip showing who, their stack and what
+  they did. Opening a chip lists that player's options; choosing a later player's action
+  fills in the folds before it. One control replaces our button row plus "Follow an action".
+- **The grid is the page.** It fills its half of the screen edge to edge. Pointing at a
+  square enlarges it in place with its figures; hands not in the range are dimmed text on
+  the background, not empty boxes.
+- **Actions are large tiles.** One tile per action in its colour, the percentage in the
+  largest type on the screen, combos small, a thin proportion bar beneath.
+- **A hand's combos show at once**, as coloured tiles, on pointing. No click, no table.
+- **Choosing cards is a 4 by 13 grid** coloured by suit, with a random pick.
+- **The trainer is a table, not a form.** Seats, stacks and chips around a table; wide
+  answer buttons in the action colours. After the answer: a score, a verdict in two words,
+  the other hands turned over, and "Repeat hand" beside "Next hand".
+- **Progress is one score first**, a line over time, and grade buckets (five steps from best
+  to blunder), then a row per kind of pot.
+- **A hand list is one dense row per hand**: small cards, the board, and each street's
+  actions as coloured letters.
+- **People set their own action colours, card style and hotkeys.** One key switches figures
+  between share of pot and big blinds.
+
+Where to do better than it:
+
+- Work in light as well as dark.
+- Never rely on colour alone: red, green and blue fills need a second cue.
+- Nothing scrolls off the edge of the line strip; on a phone it wraps or collapses.
+- Say what a figure is in plain words; no unexplained abbreviations.
+
 ## Useful tools, if installed
 
 The frontend-design and dataviz skills, a browser tool for screenshots, and the repo's
