@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poker trainer</title>
+<style>
+  :root {
+    --bg: #f4f3ef; --panel: #ffffff; --ink: #1d2126; --muted: #68707a; --line: #dcdad3;
+    --accent: #1f6f5c; --accent-ink: #ffffff; --felt: #1f5d4e; --felt-ink: #eef5f1;
+    --good: #2e8b57; --ok: #b7791f; --bad: #c0392b;
+    --fold: #6f8fb3; --passive: #4c9a6a; --agg1: #e0a04a; --agg2: #d9603f; --agg3: #a8324a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #15181c; --panel: #1e2328; --ink: #e8eaed; --muted: #9aa3ad; --line: #343b43;
+      --accent: #3fae93; --accent-ink: #0d1512; --felt: #17493d; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header { display: flex; align-items: center; gap: 16px; padding: 12px 20px; border-bottom: 1px solid var(--line); }
+  header h1 { font-size: 17px; margin: 0; font-weight: 650; }
+  nav { display: flex; gap: 4px; margin-left: auto; }
+  nav button { border: 0; background: none; color: var(--muted); font: inherit; padding: 6px 12px; border-radius: 6px; cursor: pointer; }
+  nav button.on { background: var(--panel); color: var(--ink); box-shadow: 0 0 0 1px var(--line); }
+  main { max-width: 980px; margin: 0 auto; padding: 18px 20px 60px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .chip { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 999px;
+    padding: 4px 11px; font: inherit; font-size: 13px; cursor: pointer; }
+  .chip.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .chip small { opacity: .7; }
+  .table { background: var(--felt); color: var(--felt-ink); border-radius: 14px; padding: 20px 22px; }
+  .spotname { font-size: 13px; opacity: .85; }
+  .row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 28px; margin-top: 14px; }
+  .label { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; opacity: .7; margin-bottom: 5px; }
+  .cards { display: flex; gap: 6px; }
+  .card { width: 46px; height: 62px; border-radius: 7px; background: #fbfbf8; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; font-weight: 700; font-size: 20px; line-height: 1;
+    box-shadow: 0 1px 3px rgba(0,0,0,.35); }
+  .card span { font-size: 17px; margin-top: 3px; }
+  .s { color: #22262b; } .h { color: #c62f3a; } .d { color: #2463b5; } .c { color: #23803f; }
+  td b.s { color: var(--ink); } td b.d { color: #4a8fe0; } td b.c { color: #3aa35c; } td b.h { color: #e0525c; }
+  td .verdict { font-size: 14px; }
+  .facts { font-variant-numeric: tabular-nums; font-size: 14px; }
+  .facts b { font-size: 18px; }
+  .line { margin-top: 14px; font-size: 14px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  .act { border: 0; border-radius: 9px; padding: 11px 18px; font: inherit; font-weight: 600; color: #fff; cursor: pointer; min-width: 108px; }
+  .act kbd { opacity: .65; font: inherit; font-weight: 400; margin-right: 6px; }
+  .act:disabled { cursor: default; opacity: .45; }
+  .act.picked { opacity: 1; outline: 3px solid #fff; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin-top: 16px; }
+  .verdict { font-size: 17px; font-weight: 650; }
+  .verdict.good { color: var(--good); } .verdict.ok { color: var(--ok); } .verdict.bad { color: var(--bad); }
+  .mix { margin-top: 12px; display: grid; grid-template-columns: 150px 1fr 150px; gap: 6px 12px; align-items: center; font-size: 14px; }
+  .bar { height: 14px; border-radius: 4px; background: var(--line); overflow: hidden; }
+  .bar i { display: block; height: 100%; }
+  .num { font-variant-numeric: tabular-nums; color: var(--muted); }
+  .next { margin-top: 14px; border: 0; background: var(--accent); color: var(--accent-ink); font: inherit; font-weight: 600;
+    padding: 10px 18px; border-radius: 9px; cursor: pointer; }
+  .muted { color: var(--muted); font-size: 13px; }
+  .grid { display: grid; grid-template-columns: repeat(13, 1fr); gap: 2px; margin-top: 12px; max-width: 560px; }
+  .cell { aspect-ratio: 1; border-radius: 3px; font-size: 10.5px; display: flex; align-items: center; justify-content: center;
+    color: #fff; text-shadow: 0 0 2px rgba(0,0,0,.6); background: var(--line); }
+  .cell.empty { color: var(--muted); text-shadow: none; opacity: .5; }
+  .cell.hero { outline: 2px solid var(--ink); outline-offset: 0; z-index: 1; }
+  .legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; font-size: 13px; }
+  .legend i { display: inline-block; width: 11px; height: 11px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); }
+  th { font-size: 12px; color: var(--muted); font-weight: 600; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  h2 { font-size: 15px; margin: 22px 0 8px; }
+  .tools { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; font-size: 13px; color: var(--muted); }
+  .link { background: none; border: 0; color: var(--accent); font: inherit; cursor: pointer; padding: 0; }
+  @media (max-width: 600px) { .mix { grid-template-columns: 110px 1fr 90px; } .row { gap: 18px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Poker trainer</h1>
+  <span class="muted" id="libnote"></span>
+  <nav><button id="tab-drill" class="on">Drill</button><button id="tab-hands">My hands</button><button id="tab-progress">Progress</button></nav>
+</header>
+<main>
+  <section id="drill">
+    <div class="tools">
+      <label><input type="checkbox" id="leaks" checked> Show my weak spots more often</label>
+      <label>Streets <select id="streets"><option value="all">All</option><option value="0">Flop</option><option value="1">Turn</option><option value="2">River</option></select></label>
+      <span id="session"></span>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div id="stage"></div>
+  </section>
+  <section id="hands" hidden>
+    <div class="panel">
+      <div><b>Import GGPoker hand histories</b></div>
+      <div class="muted">Text files downloaded from PokerCraft. Hands that reach a flop in a spot the library covers are reviewed; their flops are solved first, about two minutes each.</div>
+      <p><input type="file" id="files" multiple accept=".txt,text/plain"> <span class="muted" id="upnote"></span></p>
+    </div>
+    <div id="handsout"></div>
+  </section>
+  <section id="progress" hidden></section>
+</main>
+<script>
+"use strict";
+const RANKS = "AKQJT98765432";
+const SUITS = { s: "♠", h: "♥", d: "♦", c: "♣" };
+const STORE = "poker_trainer_v1";
+const $ = (id) => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+let library = [], records = new Map(), question = null, answered = false;
+let state = load();
+let session = { n: 0, loss: 0 };
+
+function load() {
+  try { return Object.assign({ off: [], stats: {}, mistakes: [] }, JSON.parse(localStorage.getItem(STORE) || "{}")); }
+  catch { return { off: [], stats: {}, mistakes: [] }; }
+}
+function save() { localStorage.setItem(STORE, JSON.stringify(state)); }
+
+async function getRecord(spot, board) {
+  const key = spot + "/" + board;
+  if (!records.has(key)) {
+    const r = await fetch(`/api/record?spot=${spot}&board=${board}`);
+    if (!r.ok) throw new Error("could not load " + key);
+    records.set(key, await r.json());
+  }
+  return records.get(key);
+}
+
+function pick(items, weight) {
+  let total = 0; for (const it of items) total += weight(it);
+  let x = Math.random() * total;
+  for (const it of items) { x -= weight(it); if (x <= 0) return it; }
+  return items[items.length - 1];
+}
+
+function actionColor(actions, i) {
+  const kind = actions[i].kind;
+  if (kind === "fold") return "var(--fold)";
+  if (kind === "check" || kind === "call") return "var(--passive)";
+  const agg = actions.map((a, j) => j).filter((j) => !["fold", "check", "call"].includes(actions[j].kind));
+  const rank = agg.indexOf(i), shades = ["var(--agg1)", "var(--agg2)", "var(--agg3)"];
+  return shades[Math.min(shades.length - 1, agg.length === 1 ? 1 : rank)];
+}
+
+function handClass(combo) {
+  let [r1, s1, r2, s2] = combo;
+  if (RANKS.indexOf(r1) > RANKS.indexOf(r2)) [r1, s1, r2, s2] = [r2, s2, r1, s1];
+  return r1 === r2 ? r1 + r2 : r1 + r2 + (s1 === s2 ? "s" : "o");
+}
+
+const STREET_NAMES = ["Flop", "Turn", "River"];
+let misses = 0;
+function lineText(rec, path) {
+  const byPath = new Map(rec.nodes.map((n) => [n.path.join(","), n]));
+  const parts = [];
+  let street = 0, sinceCard = 0;
+  for (let i = 0; i < path.length; i++) {
+    if (typeof path[i] === "string") { street++; sinceCard = 0; parts.push(STREET_NAMES[street].toLowerCase() + " " + path[i][0] + SUITS[path[i][1]]); continue; }
+    const node = byPath.get(path.slice(0, i).join(","));
+    parts.push(rec.spot.positions[node.player] + " " + node.actions[path[i]].label.toLowerCase());
+    sinceCard++;
+  }
+  const text = parts.length ? parts.join(", then ") : "";
+  if (!sinceCard) return (text ? text[0].toUpperCase() + text.slice(1) + ". " : "") + "First to act on the " + STREET_NAMES[street].toLowerCase();
+  return text[0].toUpperCase() + text.slice(1);
+}
+
+function spotWeight(spot) {
+  if (!$("leaks").checked) return 1;
+  const s = state.stats[spot.id];
+  if (!s || s.n < 5) return 2;                       // unseen spots come up more
+  return 1 + Math.min(5, (s.lossPct / s.n) * 2);     // then by average EV lost
+}
+
+async function nextQuestion() {
+  const active = library.filter((s) => !state.off.includes(s.id));
+  const stage = $("stage");
+  if (!active.length) { stage.replaceChildren(el("p", "muted", library.length ? "Pick at least one spot above." : "No solved flops yet. Run build_library.py first.")); return; }
+  const spot = pick(active, spotWeight);
+  const board = spot.boards[Math.floor(Math.random() * spot.boards.length)];
+  let rec;
+  try { rec = await getRecord(spot.id, board); }
+  catch (e) { stage.replaceChildren(el("p", "muted", e.message)); return; }
+  const want = $("streets").value;
+  const nodes = rec.nodes.filter((n) => (want === "all" || String(n.street || 0) === want) && n.hands.some((h) => h.reach >= 0.05));
+  if (!nodes.length) { misses = (misses || 0) + 1; if (misses < 30) return nextQuestion(); stage.replaceChildren(el("p", "muted", "No solved " + STREET_NAMES[+want].toLowerCase() + " decisions yet for the spots picked. They arrive as flops are re-solved.")); misses = 0; return; }
+  misses = 0;
+  const node = pick(nodes, (n) => Math.sqrt(n.hands.reduce((t, h) => t + h.reach, 0)));
+  // Favour hands with a real decision: one-way hands still come up, about a quarter as often.
+  const hand = pick(node.hands.filter((h) => h.reach >= 0.05), (h) => h.reach * (0.3 + 1 - Math.max(...h.strategy)));
+  question = { spot, rec, node, hand };
+  answered = false;
+  render();
+}
+
+function cardEl(card) {
+  const c = el("div", "card " + card[1]);
+  c.append(card[0] === "T" ? "10" : card[0], el("span", null, SUITS[card[1]]));
+  return c;
+}
+function cardsEl(text) {
+  const wrap = el("div", "cards");
+  for (let i = 0; i < text.length; i += 2) wrap.append(cardEl(text.slice(i, i + 2)));
+  return wrap;
+}
+function block(label, child) { const d = el("div"); d.append(el("div", "label", label), child); return d; }
+
+function render(choice) {
+  const { spot, rec, node, hand } = question;
+  const hero = node.player, pos = rec.spot.positions;
+  const toCall = Math.max(...node.put) - node.put[hero];
+  const behind = rec.spot.effective_stack - (node.put[hero] - rec.spot.starting_pot / 2);
+  const table = el("div", "table");
+  table.append(el("div", "spotname", rec.spot.name + (rec.spot.icm ? " · ICM" : "")));
+  const row = el("div", "row");
+  row.append(block(STREET_NAMES[node.street || 0], cardsEl(node.board || rec.board)), block(`Your hand · you are ${pos[hero]}`, cardsEl(hand.combo)));
+  const facts = el("div", "facts");
+  facts.append(el("b", null, node.pot.toFixed(1) + " bb"), " pot", el("br"),
+    toCall > 0 ? `${toCall.toFixed(1)} bb to call · ` : "", `${behind.toFixed(1)} bb behind`);
+  row.append(block("Pot", facts));
+  table.append(row, el("div", "line", lineText(rec, node.path) + ". Your move."));
+  const acts = el("div", "actions");
+  node.actions.forEach((a, i) => {
+    const b = el("button", "act" + (choice === i ? " picked" : ""));
+    b.style.background = actionColor(node.actions, i);
+    b.append(el("kbd", null, String(i + 1)), a.label);
+    b.disabled = answered;
+    b.onclick = () => answer(i);
+    acts.append(b);
+  });
+  table.append(acts);
+  const out = [table];
+  if (answered) out.push(feedback(choice), rangePanel());
+  $("stage").replaceChildren(...out);
+  $("session").textContent = session.n ? `This session: ${session.n} hands, ${(session.loss / session.n).toFixed(2)}% of pot lost per hand` : "";
+}
+
+function grade(freq, lossPct) {
+  if (freq >= 0.3 || lossPct <= 0.5) return ["good", "Good"];
+  if (freq >= 0.05 || lossPct <= 1.5) return ["ok", "Playable, but not the main line"];
+  return ["bad", "Mistake"];
+}
+
+function answer(i) {
+  if (answered) return;
+  const { spot, rec, node, hand } = question;
+  const best = Math.max(...hand.evs);
+  const lossBb = best - hand.evs[i], lossPct = (lossBb / node.pot) * 100;
+  const [cls] = grade(hand.strategy[i], lossPct);
+  const s = state.stats[spot.id] || (state.stats[spot.id] = { n: 0, good: 0, ok: 0, bad: 0, lossPct: 0 });
+  s.n++; s[cls]++; s.lossPct += lossPct;
+  session.n++; session.loss += lossPct;
+  if (cls === "bad") {
+    state.mistakes.unshift({ spot: rec.spot.name, board: node.board || rec.board, hand: hand.combo, line: lineText(rec, node.path),
+      chose: node.actions[i].label, best: node.actions[hand.evs.indexOf(best)].label, lossPct: +lossPct.toFixed(1) });
+    state.mistakes.length = Math.min(state.mistakes.length, 40);
+  }
+  save();
+  answered = true;
+  render(i);
+}
+
+function feedback(choice) {
+  const { node, hand } = question;
+  const best = Math.max(...hand.evs), lossBb = best - hand.evs[choice], lossPct = (lossBb / node.pot) * 100;
+  const [cls, word] = grade(hand.strategy[choice], lossPct);
+  const p = el("div", "panel");
+  p.append(el("div", "verdict " + cls, word));
+  p.append(el("div", "muted", `The solver plays ${node.actions[choice].label.toLowerCase()} ${(hand.strategy[choice] * 100).toFixed(0)}% of the time with this hand. ` +
+    (lossBb < 0.005 ? "It loses nothing." : `It gives up ${lossBb.toFixed(2)} bb (${lossPct.toFixed(1)}% of the pot) against the best option.`)));
+  const mix = el("div", "mix");
+  node.actions.forEach((a, i) => {
+    const bar = el("div", "bar"), fill = el("i");
+    fill.style.width = (hand.strategy[i] * 100).toFixed(1) + "%"; fill.style.background = actionColor(node.actions, i);
+    bar.append(fill);
+    const d = hand.evs[i] - best;
+    mix.append(el("div", null, a.label + (i === choice ? "  ← you" : "")), bar,
+      el("div", "num", `${(hand.strategy[i] * 100).toFixed(0)}% · ${d > -0.005 ? "best" : d.toFixed(2) + " bb"}`));
+  });
+  p.append(mix);
+  const next = el("button", "next", "Next hand (space)"); next.onclick = nextQuestion;
+  p.append(next);
+  return p;
+}
+
+function rangePanel() {
+  const { rec, node, hand } = question, n = node.actions.length;
+  const cls = new Map();
+  for (const h of node.hands) {
+    const k = handClass(h.combo), c = cls.get(k) || { reach: 0, mix: new Array(n).fill(0), combos: 0 };
+    c.reach += h.reach; c.combos++; h.strategy.forEach((f, i) => c.mix[i] += f * h.reach);
+    cls.set(k, c);
+  }
+  const p = el("div", "panel");
+  p.append(el("div", null, `${rec.spot.positions[node.player]}'s whole range at this point`));
+  const grid = el("div", "grid"), mine = handClass(hand.combo);
+  for (let i = 0; i < 13; i++) for (let j = 0; j < 13; j++) {
+    const name = i === j ? RANKS[i] + RANKS[j] : i < j ? RANKS[i] + RANKS[j] + "s" : RANKS[j] + RANKS[i] + "o";
+    const c = cls.get(name), cell = el("div", "cell" + (name === mine ? " hero" : ""), name);
+    if (!c || c.reach <= 0) cell.classList.add("empty");
+    else {
+      let at = 0; const stops = [];
+      c.mix.forEach((m, a) => { const w = (m / c.reach) * 100; if (w > 0.5) { stops.push(`${actionColor(node.actions, a)} ${at}% ${at + w}%`); at += w; } });
+      cell.style.background = `linear-gradient(90deg, ${stops.join(", ")})`;
+      cell.style.opacity = String(0.35 + 0.65 * Math.min(1, c.reach / c.combos));
+    }
+    grid.append(cell);
+  }
+  const legend = el("div", "legend");
+  node.actions.forEach((a, i) => { const s = el("span"), sw = el("i"); sw.style.background = actionColor(node.actions, i); s.append(sw, a.label); legend.append(s); });
+  p.append(grid, legend, el("div", "muted", "Fainter cells are hands that rarely get here. Your hand is outlined."));
+  return p;
+}
+
+function renderChips() {
+  const wrap = $("chips");
+  wrap.replaceChildren(...library.map((s) => {
+    const b = el("button", "chip" + (state.off.includes(s.id) ? "" : " on"));
+    b.append(s.name + " ", el("small", null, `${s.boards.length} flops`));
+    b.onclick = () => { state.off = state.off.includes(s.id) ? state.off.filter((x) => x !== s.id) : [...state.off, s.id]; save(); renderChips(); };
+    return b;
+  }));
+}
+
+function renderProgress() {
+  const root = $("progress"), rows = library.filter((s) => state.stats[s.id]);
+  const out = [el("h2", null, "By spot")];
+  if (!rows.length) out.push(el("p", "muted", "Nothing yet. Play some hands in Drill."));
+  else {
+    const t = el("table"), head = el("tr");
+    [["Spot", ""], ["Hands", "n"], ["Good", "n"], ["Mistakes", "n"], ["Lost per hand", "n"]].forEach(([h, c]) => head.append(el("th", c, h)));
+    t.append(head);
+    rows.sort((a, b) => state.stats[b.id].lossPct / state.stats[b.id].n - state.stats[a.id].lossPct / state.stats[a.id].n);
+    for (const s of rows) {
+      const st = state.stats[s.id], tr = el("tr");
+      tr.append(el("td", null, s.name), el("td", "n", st.n), el("td", "n", Math.round((st.good / st.n) * 100) + "%"),
+        el("td", "n", st.bad), el("td", "n", (st.lossPct / st.n).toFixed(2) + "% of pot"));
+      t.append(tr);
+    }
+    out.push(t);
+  }
+  out.push(el("h2", null, "Recent mistakes"));
+  if (!state.mistakes.length) out.push(el("p", "muted", "None recorded."));
+  else {
+    const t = el("table"), head = el("tr");
+    ["Spot", "Flop", "Hand", "Situation", "You chose", "Best", "Cost"].forEach((h) => head.append(el("th", null, h)));
+    t.append(head);
+    for (const m of state.mistakes) {
+      const tr = el("tr");
+      [m.spot, m.board, m.hand, m.line, m.chose, m.best, m.lossPct + "% pot"].forEach((v) => tr.append(el("td", null, v)));
+      t.append(tr);
+    }
+    out.push(t);
+  }
+  const reset = el("button", "link", "Reset my progress");
+  reset.onclick = () => { if (confirm("Clear all recorded progress?")) { state.stats = {}; state.mistakes = []; save(); renderProgress(); } };
+  out.push(el("p"), reset);
+  root.replaceChildren(...out);
+}
+
+const GRADES = { good: "Good", ok: "Playable", bad: "Mistake" };
+
+async function renderHands() {
+  const root = $("handsout");
+  let data;
+  try { data = await (await fetch("/api/hands")).json(); }
+  catch (e) { root.replaceChildren(el("p", "muted", "Could not load your hands.")); return; }
+  if (!data.files) { root.replaceChildren(el("p", "muted", "No files imported yet.")); return; }
+  const out = [];
+  out.push(el("p", null, `${data.total} hands in ${data.files} file${data.files === 1 ? "" : "s"}. ${data.matched} reached a flop in a library spot: ` +
+    `${data.reviewed} reviewed, ${data.matched - data.reviewed} waiting on ${data.queued} flop${data.queued === 1 ? "" : "s"} to be solved` +
+    (data.queued ? ` (about ${Math.ceil(data.queued * 2)} minutes while the library builder is running; reload to update).` : ".")));
+  if (data.leaks.length) {
+    out.push(el("h2", null, "Where you lose the most"));
+    const t = el("table"), head = el("tr");
+    [["Spot", ""], ["Decisions", "n"], ["Mistakes", "n"], ["Lost per decision", "n"]].forEach(([h, c]) => head.append(el("th", c, h)));
+    t.append(head);
+    for (const k of data.leaks) {
+      const tr = el("tr");
+      tr.append(el("td", null, k.spot), el("td", "n", k.n), el("td", "n", k.bad), el("td", "n", (k.loss_pct / k.n).toFixed(2) + "% of pot"));
+      t.append(tr);
+    }
+    out.push(t);
+  }
+  if (data.hands.length) {
+    out.push(el("h2", null, "Hands"));
+    const t = el("table"), head = el("tr");
+    ["Date", "Spot", "You", "Hand", "Board", "Review"].forEach((h) => head.append(el("th", null, h)));
+    t.append(head);
+    for (const h of data.hands) {
+      const tr = el("tr"), review = el("td");
+      if (h.preflop_weight < 0.05) review.append(el("div", "verdict bad", "Preflop: the solver does not reach this flop with this hand"));
+      if (h.status === "queued") review.append(el("div", "muted", "Flop queued for solving"));
+      else if (!h.decisions.length) review.append(el("div", "muted", "No decision of yours to review"));
+      if (h.later_queued) review.append(el("div", "muted", "Turn and river queued for solving"));
+      for (const d of h.decisions) {
+        const line = el("div");
+        if (d.out_of_range) line.append(el("span", "muted", `${d.street || "flop"}, ${d.line}: you chose ${d.chose.toLowerCase()}; hand not in the solved range here`));
+        else line.append(el("b", "verdict " + d.grade, GRADES[d.grade]),
+          ` · ${d.street || "flop"}, ${d.line}: you chose ${d.chose.toLowerCase()} (solver ${(d.freq * 100).toFixed(0)}%)` +
+          (d.loss_bb >= 0.005 ? `, best was ${d.best.toLowerCase()}, cost ${d.loss_bb.toFixed(2)} bb` : ""));
+        line.style.fontSize = "14px";
+        review.append(line);
+      }
+      const hand = el("td"), flop = el("td");
+      hand.append(smallCards(h.cards)); flop.append(smallCards(h.board + (h.turn || "") + (h.river || "")));
+      tr.append(el("td", null, h.date.slice(0, 10)), el("td", null, `${h.spot} (${h.effective_bb}bb)`), el("td", null, h.pos), hand, flop, review);
+      t.append(tr);
+    }
+    out.push(t);
+  }
+  if (data.reasons.length) {
+    out.push(el("h2", null, "Hands not reviewed"));
+    const t = el("table");
+    for (const [why, n] of data.reasons) { const tr = el("tr"); tr.append(el("td", null, why), el("td", "n", n)); t.append(tr); }
+    out.push(t);
+  }
+  root.replaceChildren(...out);
+}
+
+function smallCards(text) {
+  const s = el("span");
+  for (let i = 0; i < text.length; i += 2) {
+    const c = el("b", text[i + 1], (text[i] === "T" ? "10" : text[i]) + SUITS[text[i + 1]]);
+    c.style.marginRight = "4px"; s.append(c);
+  }
+  return s;
+}
+
+$("files").onchange = async (e) => {
+  const note = $("upnote"); let hands = 0, failed = 0;
+  for (const file of e.target.files) {
+    note.textContent = `Reading ${file.name}…`;
+    const r = await fetch("/api/hands/upload?name=" + encodeURIComponent(file.name), { method: "POST", body: await file.text() });
+    if (r.ok) hands += (await r.json()).hands; else failed++;
+  }
+  note.textContent = `Imported ${hands} hands` + (failed ? `; ${failed} file${failed === 1 ? "" : "s"} had no hands I could read.` : ".");
+  e.target.value = "";
+  renderHands();
+};
+
+function show(tab) {
+  for (const t of ["drill", "hands", "progress"]) { $(t).hidden = tab !== t; $("tab-" + t).className = tab === t ? "on" : ""; }
+  if (tab === "progress") renderProgress();
+  if (tab === "hands") renderHands();
+}
+$("tab-hands").onclick = () => show("hands");
+$("tab-drill").onclick = () => show("drill");
+$("tab-progress").onclick = () => show("progress");
+document.addEventListener("keydown", (e) => {
+  if ($("drill").hidden || !question || e.metaKey || e.ctrlKey) return;
+  if (answered && (e.key === " " || e.key === "Enter")) { e.preventDefault(); nextQuestion(); }
+  else if (!answered && /^[1-9]$/.test(e.key) && +e.key <= question.node.actions.length) answer(+e.key - 1);
+});
+
+(async function start() {
+  library = await (await fetch("/api/library")).json();
+  const flops = library.reduce((t, s) => t + s.boards.length, 0);
+  $("libnote").textContent = `${library.length} spots · ${flops} solved flops`;
+  renderChips();
+  nextQuestion();
+})();
+</script>
+</body>
+</html>

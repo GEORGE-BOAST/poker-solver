@@ -1,0 +1,139 @@
+/*
+ * Design tokens: the only place a visual value is defined. Rules: docs/design.md.
+ * `:root` is the light set; `.dark` gives the same names their dark values.
+ */
+:root {
+  color-scheme: light;
+
+  /* Surfaces: exactly three levels */
+  --background: #f5f6f8;
+  --panel: #ffffff;
+  --panel-raised: #eceef2;
+  --border: #d5d9e0;
+
+  /* Text: exactly two levels */
+  --foreground: #14181f;
+  --muted-foreground: #5f6878;
+
+  /* Accent: selection, focus, the one primary action of a view */
+  --accent: #1f5fd6;
+  --accent-foreground: #ffffff;
+
+  /* Danger: something that failed, and the button that destroys something */
+  --danger: #c0282d;
+  --danger-foreground: #ffffff;
+  --danger-fill: #f7c3c3;
+
+  /* Grade tones: how an answer was judged; always a mark and a word, in a Badge */
+  --tone-good: #1e7f45;
+  --tone-ok: #a86300;
+  --tone-ok-fill: #f9daa8;
+  --tone-bad: #c0282d;
+  --tone-bad-fill: #f7c3c3;
+
+  /*
+   * Actions, in a fixed order: fold, check or call, then bets from smallest to largest.
+   * Checked with the dataviz palette validator on `panel` in both themes; a bet's place in
+   * the order and its label carry the meaning too, never the colour alone.
+   */
+  --act-fold: #2a78d6;
+  --act-passive: #1baf7a;
+  --act-bet-1: #eda100;
+  --act-bet-2: #e2552b;
+  --act-bet-3: #a8202f;
+  --act-bet-4: #5c0f1f;
+
+  /* A range grid's cells: no hand here, the label on a fill, and the halo under that label */
+  --grid-empty: #e4e7ec;
+  --grid-label: #14181f;
+  --grid-halo: #ffffff;
+
+  /* One-hue ramp, low to high: the grid's EV and equity views only */
+  --ramp-1: #dbe7fa;
+  --ramp-2: #a9c8f3;
+  --ramp-3: #6fa2e8;
+  --ramp-4: #3a79d4;
+  --ramp-5: #1c4fa6;
+  /* Text on the ramp: steps 1 to 3, and on steps 4 and 5 */
+  --ramp-ink-low: #14181f;
+  --ramp-ink-high: #ffffff;
+
+  /* Four-colour deck */
+  --suit-s: #14181f;
+  --suit-h: #c0282d;
+  --suit-d: #1f5fd6;
+  --suit-c: #1a7f37;
+
+  /* Type: four sizes, three weights */
+  --size-label: 0.6875rem;
+  --size-base: 0.8125rem;
+  --size-value: 1rem;
+  --size-kpi: 1.25rem;
+  --weight-normal: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  /* Shape and named sizes */
+  --radius: 2px;
+  --focus-ring-width: 2px;
+  --row-height: 2rem;
+  --touch-height: 2.75rem;
+  --bar-height: 0.625rem;
+  --dot-size: 0.5rem;
+  --badge-height: 1.5rem;
+  --figure-width: 2.5rem;
+  --figure-field-width: 4rem;
+  --answer-width: 9rem;
+  --sentence-width: 16rem;
+  --diamond-size: 0.375rem;
+  --side-width: 21.25rem;
+  --card-s-width: 1.375rem;
+  --card-s-height: 1.625rem;
+  --card-m-width: 1.75rem;
+  --card-m-height: 2.25rem;
+  --card-l-width: 2.75rem;
+  --card-l-height: 3.75rem;
+  --page-width: 87.5rem;
+  --grid-width: 44rem;
+  --form-width: 23rem;
+  --motion: 150ms;
+}
+.dark {
+  color-scheme: dark;
+  --background: #0e1116;
+  --panel: #161a21;
+  --panel-raised: #1d222b;
+  --border: #2a313c;
+  --foreground: #e6e9ee;
+  --muted-foreground: #8b94a3;
+  --accent: #4c8dff;
+  --accent-foreground: #0a1322;
+  --danger: #f0686b;
+  --danger-foreground: #1f0808;
+  --danger-fill: #5a272e;
+  --tone-good: #4cbb5e;
+  --tone-ok: #e3a33a;
+  --tone-ok-fill: #342c1e;
+  --tone-bad: #f0686b;
+  --tone-bad-fill: #5a272e;
+  --act-fold: #3987e5;
+  --act-passive: #199e70;
+  --act-bet-1: #d6b03a;
+  --act-bet-2: #de6a2c;
+  --act-bet-3: #c4274c;
+  --act-bet-4: #d96fd0;
+  --grid-empty: #1d222b;
+  --grid-label: #ffffff;
+  --grid-halo: #0a0d12;
+  --ramp-1: #1c2c47;
+  --ramp-2: #23467d;
+  --ramp-3: #2c62b4;
+  --ramp-4: #4c8dff;
+  --ramp-5: #a5c6ff;
+  --ramp-ink-low: #e6e9ee;
+  --ramp-ink-high: #0a1322;
+  --suit-s: #e6e9ee;
+  --suit-h: #f0686b;
+  --suit-d: #6ea3ff;
+  --suit-c: #4cbb5e;
+}

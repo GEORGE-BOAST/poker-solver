@@ -1,0 +1,97 @@
+{
+  "note": "Preflop games solved in GTOpen's Preflop Lab to get ranges. They are cut down to button + blinds (everyone before the button has folded), because a full 6-max solve takes many hours on an 8 GB laptop. Each line is the sequence of actions to the flop, matched on the start of GTOpen's action labels. Chips are big blinds.",
+  "games": [
+    {
+      "id": "cash100",
+      "name": "Cash 100bb",
+      "format": "cash",
+      "config": {
+        "positions": ["BTN", "SB", "BB"],
+        "stack": 100,
+        "posts": [0, 0.5, 1],
+        "open_raises": [2.5],
+        "open_raises_by_seat": [[], [3.0], []],
+        "raise_mults": [3.0],
+        "raise_mults_oop": [4.0],
+        "fourbet_mults": [2.3],
+        "max_raises": 4,
+        "realization": "leafnet",
+        "leaf_net": "v4"
+      },
+      "lines": [
+        {"id": "srp_btn_vs_bb", "name": "BTN opens, BB calls", "actions": ["Raise", "Fold", "Call"]},
+        {"id": "3bp_bb_vs_btn", "name": "BTN opens, BB 3-bets, BTN calls", "actions": ["Raise", "Fold", "3-bet", "Call"]},
+        {"id": "srp_btn_vs_sb", "name": "BTN opens, SB calls", "actions": ["Raise", "Call", "Fold"]},
+        {"id": "3bp_sb_vs_btn", "name": "BTN opens, SB 3-bets, BTN calls", "actions": ["Raise", "3-bet", "Fold", "Call"]},
+        {"id": "srp_sb_vs_bb", "name": "SB opens, BB calls", "actions": ["Fold", "Raise", "Call"]},
+        {"id": "3bp_bb_vs_sb", "name": "SB opens, BB 3-bets, SB calls", "actions": ["Fold", "Raise", "3-bet", "Call"]}
+      ]
+    },
+    {
+      "id": "mtt40",
+      "name": "Tournament 40bb, big blind ante, chip EV",
+      "format": "tournament",
+      "config": {
+        "positions": ["BTN", "SB", "BB"],
+        "stack": 40,
+        "posts": [0, 0.5, 1],
+        "bb_ante": 1,
+        "open_raises": [2.2],
+        "open_raises_by_seat": [[], [2.5], []],
+        "raise_mults": [3.0],
+        "raise_mults_oop": [3.5],
+        "max_raises": 4,
+        "add_allin": true,
+        "realization": "leafnet",
+        "leaf_net": "v4"
+      },
+      "lines": [
+        {"id": "srp_btn_vs_bb", "name": "BTN opens, BB calls", "actions": ["Raise", "Fold", "Call"]},
+        {"id": "3bp_bb_vs_btn", "name": "BTN opens, BB 3-bets, BTN calls", "actions": ["Raise", "Fold", "3-bet", "Call"]},
+        {"id": "srp_sb_vs_bb", "name": "SB opens, BB calls", "actions": ["Fold", "Raise", "Call"]}
+      ]
+    },
+    {
+      "id": "mtt25",
+      "name": "Tournament 25bb, big blind ante, chip EV",
+      "format": "tournament",
+      "config": {
+        "positions": ["BTN", "SB", "BB"],
+        "stack": 25,
+        "posts": [0, 0.5, 1],
+        "bb_ante": 1,
+        "open_raises": [2.0],
+        "raise_mults": [3.0],
+        "max_raises": 3,
+        "add_allin": true,
+        "realization": "leafnet",
+        "leaf_net": "v4"
+      },
+      "lines": [
+        {"id": "srp_btn_vs_bb", "name": "BTN opens, BB calls", "actions": ["Raise", "Fold", "Call"]},
+        {"id": "srp_sb_vs_bb", "name": "SB opens, BB calls", "actions": ["Fold", "Raise", "Call"]}
+      ]
+    },
+    {
+      "id": "mtt25_ft6",
+      "name": "Tournament 25bb, final table of 6, ICM",
+      "format": "tournament",
+      "config": {
+        "positions": ["BTN", "SB", "BB"],
+        "stack": 25,
+        "posts": [0, 0.5, 1],
+        "bb_ante": 1,
+        "open_raises": [2.0],
+        "raise_mults": [3.0],
+        "max_raises": 3,
+        "add_allin": true,
+        "realization": "leafnet",
+        "leaf_net": "v4",
+        "icm": {"payouts": [30, 20, 14, 10, 8, 6], "field": [25, 25, 25]}
+      },
+      "lines": [
+        {"id": "srp_btn_vs_bb", "name": "BTN opens, BB calls", "actions": ["Raise", "Fold", "Call"]}
+      ]
+    }
+  ]
+}

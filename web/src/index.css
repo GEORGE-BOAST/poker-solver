@@ -1,0 +1,188 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/jetbrains-mono';
+@import './styles/tokens.css';
+
+/*
+ * The theme only names tokens. Tailwind's own colours, text sizes, weights, radii, shadows and
+ * screen breakpoints are removed, so an off-system class (`bg-red-500`, `text-xl`, `md:`) does
+ * not exist. The layout reflows by the page's own width at two sizes: `@compact:` and `@roomy:`.
+ */
+@theme inline {
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+
+  --color-*: initial;
+  --color-background: var(--background);
+  --color-panel: var(--panel);
+  --color-panel-raised: var(--panel-raised);
+  --color-border: var(--border);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-danger: var(--danger);
+  --color-danger-foreground: var(--danger-foreground);
+  --color-tone-good: var(--tone-good);
+  --color-tone-ok: var(--tone-ok);
+  --color-tone-ok-fill: var(--tone-ok-fill);
+  --color-tone-bad: var(--tone-bad);
+  --color-tone-bad-fill: var(--tone-bad-fill);
+  --color-danger-fill: var(--danger-fill);
+  --color-act-fold: var(--act-fold);
+  --color-act-passive: var(--act-passive);
+  --color-act-bet-1: var(--act-bet-1);
+  --color-act-bet-2: var(--act-bet-2);
+  --color-act-bet-3: var(--act-bet-3);
+  --color-act-bet-4: var(--act-bet-4);
+  --color-grid-empty: var(--grid-empty);
+  --color-grid-label: var(--grid-label);
+  --color-ramp-1: var(--ramp-1);
+  --color-ramp-2: var(--ramp-2);
+  --color-ramp-3: var(--ramp-3);
+  --color-ramp-4: var(--ramp-4);
+  --color-ramp-5: var(--ramp-5);
+  --color-ramp-ink-low: var(--ramp-ink-low);
+  --color-ramp-ink-high: var(--ramp-ink-high);
+  --color-suit-s: var(--suit-s);
+  --color-suit-h: var(--suit-h);
+  --color-suit-d: var(--suit-d);
+  --color-suit-c: var(--suit-c);
+
+  --font-weight-*: initial;
+  --font-weight-normal: var(--weight-normal);
+  --font-weight-medium: var(--weight-medium);
+  --font-weight-semibold: var(--weight-semibold);
+
+  --text-*: initial;
+  --text-label: var(--size-label);
+  --text-label--line-height: 1rem;
+  --text-base: var(--size-base);
+  --text-base--line-height: 1.25rem;
+  --text-value: var(--size-value);
+  --text-value--line-height: 1.5rem;
+  --text-kpi: var(--size-kpi);
+  --text-kpi--line-height: 1.75rem;
+
+  --radius-*: initial;
+  --radius-panel: var(--radius);
+
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+  --text-shadow-*: initial;
+  --breakpoint-*: initial;
+
+  --container-*: initial;
+  --container-compact: 40rem;
+  --container-roomy: 56rem;
+  --container-page: var(--page-width);
+  --container-grid: var(--grid-width);
+  --container-form: var(--form-width);
+
+  --spacing-row: var(--row-height);
+  --spacing-touch: var(--touch-height);
+  --spacing-bar: var(--bar-height);
+  --spacing-dot: var(--dot-size);
+  --spacing-badge: var(--badge-height);
+  --spacing-figure: var(--figure-width);
+  --spacing-figure-field: var(--figure-field-width);
+  --spacing-answer: var(--answer-width);
+  --spacing-sentence: var(--sentence-width);
+  --spacing-diamond: var(--diamond-size);
+  --spacing-side: var(--side-width);
+  --spacing-card-s: var(--card-s-width);
+  --spacing-card-s-tall: var(--card-s-height);
+  --spacing-card-m: var(--card-m-width);
+  --spacing-card-m-tall: var(--card-m-height);
+  --spacing-card-l: var(--card-l-width);
+  --spacing-card-l-tall: var(--card-l-height);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: var(--size-base);
+    line-height: 1.25rem;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+  }
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: var(--focus-ring-width) solid var(--accent);
+    outline-offset: calc(-1 * var(--focus-ring-width));
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      transition: none !important;
+    }
+  }
+}
+
+/* Component classes: a look shared by several primitives is defined once, here. */
+@utility panel-surface {
+  @apply rounded-panel border border-border bg-panel;
+}
+@utility button-shape {
+  @apply inline-flex shrink-0 items-center justify-center gap-2 rounded-panel px-3 font-medium whitespace-nowrap;
+  transition:
+    background-color var(--motion) ease-out,
+    border-color var(--motion) ease-out;
+}
+/* A filled button's focus ring sits outside it, so it is not lost against the fill. */
+@utility ring-outside {
+  &:focus-visible {
+    outline-offset: var(--focus-ring-width);
+  }
+}
+@utility text-field {
+  @apply h-row w-full min-w-0 rounded-panel border border-border bg-panel px-2 text-value text-foreground;
+}
+/* A row that is pressed to choose it: quiet until pointed at, edged in the accent once chosen. */
+@utility pressable-row {
+  @apply rounded-panel border border-transparent hover:bg-panel-raised aria-pressed:border-accent aria-pressed:bg-panel-raised;
+}
+@utility link {
+  @apply text-accent underline underline-offset-2;
+}
+@utility group-label {
+  @apply text-label text-muted-foreground;
+}
+@utility panel-footer {
+  @apply border-t border-border px-3 py-2 font-mono text-label text-muted-foreground;
+}
+/* The hand's name on a grid cell: one colour on every fill, held by a halo. */
+@utility cell-label {
+  color: var(--grid-label);
+  text-shadow:
+    0 0 2px var(--grid-halo),
+    0 0 2px var(--grid-halo),
+    0 0 1px var(--grid-halo);
+}
+/* A page's two columns once there is room: the work, and a side column of named width. */
+@utility split-columns {
+  grid-template-columns: minmax(0, 1fr) var(--side-width);
+}
+/* A row that scrolls sideways with no scrollbar, fading at an end with more beyond it. */
+@utility scroll-fade {
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-inline-end: var(--row-height);
+  mask-image: linear-gradient(to right, black calc(100% - var(--row-height)), transparent);
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}

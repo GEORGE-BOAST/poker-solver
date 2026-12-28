@@ -1,0 +1,8 @@
+library/solved/
+library/server.log
+__pycache__/
+*.tmp
+library/queue.txt
+hands/imported/
+benchmark/results/
+aws/local.env

@@ -1,0 +1,142 @@
+{
+ "spots": {
+  "toy_river_polar": {
+   "solve": {
+    "iterations": 50,
+    "exploit_pct": 0.354,
+    "seconds": 0.0,
+    "nodes": 6,
+    "target_pct": 0.5
+   },
+   "ev": [
+    2.5,
+    7.5
+   ],
+   "decisions": {
+    "root": {
+     "Check": 1.0
+    },
+    "0": {
+     "Check": 0.2566,
+     "All-in 10": 0.7434
+    },
+    "0,1": {
+     "Fold": 0.4991,
+     "Call": 0.5009
+    }
+   }
+  },
+  "mtt40_3bp_bb_vs_btn_Kc8c3c": {
+   "solve": {
+    "iterations": 70,
+    "exploit_pct": 0.384,
+    "seconds": 54.3,
+    "nodes": 187354,
+    "target_pct": 0.5
+   },
+   "ev": [
+    8.763,
+    8.137
+   ],
+   "decisions": {
+    "root": {
+     "Check": 0.4112,
+     "Bet 5.58 (33%)": 0.5744,
+     "Bet 12.67 (75%)": 0.0133,
+     "All-in 32.30": 0.0011
+    },
+    "0": {
+     "Check": 0.7644,
+     "Bet 5.58 (33%)": 0.2353,
+     "All-in 32.30": 0.0003
+    },
+    "1": {
+     "Fold": 0.303,
+     "Call": 0.6263,
+     "All-in 32.30": 0.0707
+    },
+    "2": {
+     "Fold": 0.4919,
+     "Call": 0.3408,
+     "All-in 32.30": 0.1673
+    }
+   }
+  },
+  "cash100_3bp_sb_vs_btn_9c7c2d": {
+   "solve": {
+    "iterations": 80,
+    "exploit_pct": 0.436,
+    "seconds": 131.1,
+    "nodes": 441128,
+    "target_pct": 0.5
+   },
+   "ev": [
+    12.422,
+    8.578
+   ],
+   "decisions": {
+    "root": {
+     "Check": 0.0807,
+     "Bet 6.93 (33%)": 0.4298,
+     "Bet 15.75 (75%)": 0.4895
+    },
+    "0": {
+     "Check": 0.5029,
+     "Bet 6.93 (33%)": 0.4971
+    },
+    "1": {
+     "Fold": 0.229,
+     "Call": 0.6935,
+     "Raise 27.85": 0.0776
+    },
+    "2": {
+     "Fold": 0.4208,
+     "Call": 0.5334,
+     "Raise 47.25": 0.0457
+    }
+   }
+  },
+  "cash100_srp_btn_vs_sb_Qc7c4d": {
+   "solve": {
+    "iterations": 60,
+    "exploit_pct": 0.461,
+    "seconds": 66.6,
+    "nodes": 246828,
+    "target_pct": 0.5
+   },
+   "ev": [
+    1.995,
+    4.005
+   ],
+   "decisions": {
+    "root": {
+     "Check": 0.9841,
+     "Bet 1.98 (33%)": 0.0159
+    },
+    "0": {
+     "Check": 0.2185,
+     "Bet 1.98 (33%)": 0.7815
+    },
+    "1": {
+     "Fold": 0.2305,
+     "Call": 0.151,
+     "Raise 7.96": 0.6185
+    },
+    "0,1": {
+     "Fold": 0.3817,
+     "Call": 0.4655,
+     "Raise 7.96": 0.1528
+    }
+   }
+  }
+ },
+ "engine": {
+  "name": "GTOpen",
+  "version": "1.65.2",
+  "commit": "a4a55cb68"
+ },
+ "settings": {
+  "iterations": 400,
+  "target_pct": 0.5
+ }
+}

@@ -1,0 +1,94 @@
+{
+  "note": "Ranges are GTOpen's built-in presets, not solved preflop ranges. Replace them with Preflop Lab exports for your own games. Sizes are % of pot, comma-separated, one entry per street (flop, turn, river). Chips are big blinds.",
+  "spots": [
+    {
+      "id": "cash100_srp_btn_vs_bb",
+      "name": "Cash 100bb: BTN opens 2.5bb, BB calls",
+      "format": "cash",
+      "positions": [
+        "BB",
+        "BTN"
+      ],
+      "range_oop": "55-22,A8s-A2s,K9s-K2s,Q9s-Q4s,J9s-J6s,T9s-T6s,98s-95s,87s-84s,76s-74s,65s-63s,54s-52s,43s,42s,32s,AJo-A2o,KTo-K8o,QTo-Q8o,JTo-J8o,T9o-T8o,98o,87o,76o,65o",
+      "range_ip": "22+,A2s+,K5s+,Q7s+,J7s+,T7s+,96s+,86s+,75s+,64s+,54s,43s,A2o+,K9o+,Q9o+,J9o+,T8o+,98o,87o",
+      "starting_pot": 5.5,
+      "effective_stack": 97.5,
+      "max_raises": 1,
+      "sizes": {
+        "oop": [
+          {
+            "bet": "33",
+            "raise": "60"
+          },
+          {
+            "bet": "66",
+            "raise": "60"
+          },
+          {
+            "bet": "66",
+            "raise": ""
+          }
+        ],
+        "ip": [
+          {
+            "bet": "33",
+            "raise": "60"
+          },
+          {
+            "bet": "66",
+            "raise": "60"
+          },
+          {
+            "bet": "66",
+            "raise": ""
+          }
+        ]
+      },
+      "tree_note": "Trimmed to fit an 8 GB machine: one bet size per street, one raise per street, no river raises."
+    },
+    {
+      "id": "cash100_3bp_bb_vs_btn",
+      "name": "Cash 100bb: BTN opens 2.5bb, BB 3-bets to 11bb, BTN calls",
+      "format": "cash",
+      "positions": [
+        "BB",
+        "BTN"
+      ],
+      "range_oop": "99+,AJs+,KQs,A5s-A4s,KJs,QJs,JTs,T9s,AQo+,76s,65s",
+      "range_ip": "JJ-22,AQs-A9s,A5s-A4s,KTs+,QTs+,J9s+,T8s+,97s+,87s,76s,65s,54s,AQo-AJo,KQo",
+      "starting_pot": 22.5,
+      "effective_stack": 89,
+      "max_raises": 2,
+      "sizes": {
+        "oop": [
+          {
+            "bet": "33,75",
+            "raise": "60"
+          },
+          {
+            "bet": "66",
+            "raise": "60"
+          },
+          {
+            "bet": "66",
+            "raise": "60"
+          }
+        ],
+        "ip": [
+          {
+            "bet": "33",
+            "raise": "60"
+          },
+          {
+            "bet": "66",
+            "raise": "60"
+          },
+          {
+            "bet": "66",
+            "raise": "60"
+          }
+        ]
+      }
+    }
+  ]
+}

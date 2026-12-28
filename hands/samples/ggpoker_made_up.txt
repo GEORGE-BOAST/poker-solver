@@ -1,0 +1,95 @@
+Poker Hand #HD1000000001: Hold'em No Limit ($0.05/$0.10) - 2026/12/20 21:03:11
+Table 'NLHWhite7' 6-max Seat #3 is the button
+Seat 1: 1a2b3c4d ($10.00 in chips)
+Seat 2: 5e6f7a8b ($12.40 in chips)
+Seat 3: Hero ($10.35 in chips)
+Seat 4: 9c0d1e2f ($9.80 in chips)
+Seat 5: 3a4b5c6d ($11.10 in chips)
+Seat 6: 7e8f9a0b ($10.00 in chips)
+9c0d1e2f: posts small blind $0.05
+3a4b5c6d: posts big blind $0.10
+*** HOLE CARDS ***
+Dealt to 1a2b3c4d
+Dealt to 5e6f7a8b
+Dealt to Hero [As Qd]
+Dealt to 9c0d1e2f
+Dealt to 3a4b5c6d
+Dealt to 7e8f9a0b
+7e8f9a0b: folds
+1a2b3c4d: folds
+5e6f7a8b: folds
+Hero: raises $0.15 to $0.25
+9c0d1e2f: folds
+3a4b5c6d: calls $0.15
+*** FLOP *** [Ac Kd Jh]
+3a4b5c6d: checks
+Hero: bets $0.18
+3a4b5c6d: raises $0.55 to $0.73
+Hero: calls $0.55
+*** TURN *** [Ac Kd Jh] [2s]
+3a4b5c6d: checks
+Hero: checks
+*** RIVER *** [Ac Kd Jh 2s] [7c]
+3a4b5c6d: bets $1.20
+Hero: folds
+Uncalled bet ($1.20) returned to 3a4b5c6d
+*** SHOWDOWN ***
+3a4b5c6d collected $1.92 from pot
+*** SUMMARY ***
+Total pot $2.01 | Rake $0.09 | Jackpot $0.00
+Board [Ac Kd Jh 2s 7c]
+
+Poker Hand #HD1000000002: Hold'em No Limit ($0.05/$0.10) - 2026/12/20 21:04:40
+Table 'NLHWhite7' 6-max Seat #4 is the button
+Seat 1: 1a2b3c4d ($10.00 in chips)
+Seat 2: 5e6f7a8b ($12.40 in chips)
+Seat 3: Hero ($9.62 in chips)
+Seat 4: 9c0d1e2f ($9.75 in chips)
+Seat 5: 3a4b5c6d ($12.05 in chips)
+Seat 6: 7e8f9a0b ($10.00 in chips)
+3a4b5c6d: posts small blind $0.05
+7e8f9a0b: posts big blind $0.10
+*** HOLE CARDS ***
+Dealt to Hero [7h 2c]
+1a2b3c4d: folds
+5e6f7a8b: folds
+Hero: folds
+9c0d1e2f: raises $0.15 to $0.25
+3a4b5c6d: folds
+7e8f9a0b: folds
+Uncalled bet ($0.15) returned to 9c0d1e2f
+*** SHOWDOWN ***
+9c0d1e2f collected $0.25 from pot
+*** SUMMARY ***
+Total pot $0.25 | Rake $0.00
+
+Poker Hand #TM2000000001: Tournament #55501, Daily Hold'em No Limit - Level9(200/400(50)) - 2026/12/21 19:45:02
+Table '14' 8-max Seat #2 is the button
+Seat 1: aa11bb22 (18,450 in chips)
+Seat 2: cc33dd44 (9,800 in chips)
+Seat 3: ee55ff66 (22,300 in chips)
+Seat 4: Hero (9,950 in chips)
+Seat 5: 1122aabb (31,000 in chips)
+cc33dd44: posts the ante 50
+ee55ff66: posts the ante 50
+Hero: posts the ante 50
+1122aabb: posts the ante 50
+aa11bb22: posts the ante 50
+ee55ff66: posts small blind 200
+Hero: posts big blind 400
+*** HOLE CARDS ***
+Dealt to Hero [8s 7s]
+1122aabb: folds
+aa11bb22: folds
+cc33dd44: raises 400 to 800
+ee55ff66: folds
+Hero: calls 400
+*** FLOP *** [Ac Kd Jh]
+Hero: checks
+cc33dd44: bets 700
+Hero: folds
+Uncalled bet (700) returned to cc33dd44
+*** SHOWDOWN ***
+cc33dd44 collected 2,050 from pot
+*** SUMMARY ***
+Total pot 2,050 | Rake 0
