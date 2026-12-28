@@ -1,6 +1,7 @@
 import { queryOptions } from '@tanstack/react-query'
 import { getToken, signOut } from './auth'
 import { getConfig } from './config'
+import type { PreflopGame, PreflopRecord } from './preflop'
 import type { HandsReport, LibrarySpot, SolvedRecord } from './types'
 
 async function getJson<T>(url: string, init?: RequestInit): Promise<T> {
@@ -28,6 +29,18 @@ export const recordQuery = (spot: string, board: string) =>
   queryOptions({
     queryKey: ['record', spot, board],
     queryFn: () => getJson<SolvedRecord>(`/api/record?spot=${spot}&board=${board}`),
+    staleTime: 10 * 60_000,
+  })
+
+export const preflopGamesQuery = queryOptions({
+  queryKey: ['preflop'],
+  queryFn: () => getJson<PreflopGame[]>('/api/preflop'),
+})
+
+export const preflopQuery = (game: string) =>
+  queryOptions({
+    queryKey: ['preflop', game],
+    queryFn: () => getJson<PreflopRecord>(`/api/preflop?game=${game}`),
     staleTime: 10 * 60_000,
   })
 

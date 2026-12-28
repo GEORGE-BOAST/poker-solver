@@ -137,6 +137,16 @@ class Handler(BaseHTTPRequestHandler):
             if not (SAFE.match(spot) and SAFE.match(board) and path.is_file()):
                 return self.send(404, b'{"error":"not solved"}', "application/json")
             return self.send(200, gzip.decompress(path.read_bytes()), "application/json")
+        if url.path == "/api/preflop":
+            game = parse_qs(url.query).get("game", [""])[0]
+            if not game:  # the list of games
+                index = LIB / "preflop" / "index.json"
+                games = json.loads(index.read_text())["games"] if index.is_file() else []
+                return self.send(200, json.dumps(games).encode(), "application/json")
+            path = LIB / "preflop" / f"{game}.json.gz"
+            if not (SAFE.match(game) and path.is_file()):
+                return self.send(404, b'{"error":"not solved"}', "application/json")
+            return self.send(200, gzip.decompress(path.read_bytes()), "application/json")
         if url.path == "/api/hands":
             return self.send(200, json.dumps(analyse_hands()).encode(), "application/json")
         if url.path.startswith("/api/"):

@@ -34,6 +34,7 @@ cd ..
 
 # Spot names and solved flops for the data API, then the app: hashed assets can be cached for ever.
 aws s3 cp library/spots.json "s3://$DATA/library/spots.json" --only-show-errors
+[ -d library/preflop ] && aws s3 sync library/preflop "s3://$DATA/preflop" --delete --only-show-errors
 aws s3 sync library/solved "s3://$DATA/solved" --exclude "*" --include "*.json.gz" --delete --only-show-errors
 aws s3 sync web/dist/assets "s3://$SITE/assets" --delete --only-show-errors --cache-control "public, max-age=31536000, immutable"
 aws s3 sync web/dist "s3://$SITE" --exclude "assets/*" --exclude config.json --only-show-errors --cache-control "no-cache"

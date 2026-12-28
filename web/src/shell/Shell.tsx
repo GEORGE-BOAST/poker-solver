@@ -10,6 +10,7 @@ import { SignIn } from './SignIn'
 
 const TABS = [
   { to: '/', label: 'Study' },
+  { to: '/preflop', label: 'Preflop' },
   { to: '/trainer', label: 'Trainer' },
   { to: '/hands', label: 'My hands' },
   { to: '/progress', label: 'Progress' },

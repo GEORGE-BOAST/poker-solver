@@ -1,4 +1,4 @@
-"""Read-only data API for the hosted app: the same /api/library and /api/record the local
+"""Read-only data API for the hosted app: the same /api/library, /api/record and /api/preflop the local
 server offers, read from the bucket the solver machines write to. Sign-in is checked by
 API Gateway before this runs."""
 import base64
@@ -39,12 +39,9 @@ def library():
     return reply(200, _library["body"], **{"cache-control": "private, max-age=60"})
 
 
-def record(query):
-    spot, board = query.get("spot", ""), query.get("board", "")
-    if not (SAFE.match(spot) and SAFE.match(board)):
-        return reply(404, '{"error":"not solved"}')
+def gzipped(key):
     try:
-        data = s3.get_object(Bucket=BUCKET, Key=f"solved/{spot}/{board}.json.gz")["Body"].read()
+        data = s3.get_object(Bucket=BUCKET, Key=key)["Body"].read()
     except ClientError:
         return reply(404, '{"error":"not solved"}')
     # Stored gzipped; passed through as it is.
@@ -53,10 +50,32 @@ def record(query):
     return out
 
 
+def record(query):
+    spot, board = query.get("spot", ""), query.get("board", "")
+    if not (SAFE.match(spot) and SAFE.match(board)):
+        return reply(404, '{"error":"not solved"}')
+    return gzipped(f"solved/{spot}/{board}.json.gz")
+
+
+def preflop(query):
+    game = query.get("game", "")
+    if not game:  # the list of games
+        try:
+            games = json.loads(s3.get_object(Bucket=BUCKET, Key="preflop/index.json")["Body"].read())["games"]
+        except ClientError:
+            games = []
+        return reply(200, json.dumps(games), **{"cache-control": "private, max-age=60"})
+    if not SAFE.match(game):
+        return reply(404, '{"error":"not solved"}')
+    return gzipped(f"preflop/{game}.json.gz")
+
+
 def handler(event, context):
     path = event.get("rawPath", "")
     if path == "/api/library":
         return library()
     if path == "/api/record":
         return record(event.get("queryStringParameters") or {})
+    if path == "/api/preflop":
+        return preflop(event.get("queryStringParameters") or {})
     return reply(404, '{"error":"not found"}')

@@ -51,6 +51,9 @@ python3 trainer/server.py        # then open http://127.0.0.1:8765
 
 - **Study**: pick a spot and flop, follow actions, choose a stored turn or river card, and
   read the 13x13 grid by strategy, EV or equity. The position is in the URL, so it can be shared.
+- **Preflop**: every preflop decision of each game on the same grid (open, call, 3-bet,
+  4-bet), and a drill on them. `build_ranges.py` writes these to `library/preflop/`;
+  `--charts-only` rebuilds them without touching the spots file.
 - **Trainer**: drills by street, weighted to your weak spots, with a link into Study.
 - **My hands**: GGPoker import and review on every street.
 - **Progress**: results by spot and recent mistakes, kept in the browser.

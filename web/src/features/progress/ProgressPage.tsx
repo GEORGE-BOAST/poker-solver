@@ -31,7 +31,7 @@ export function ProgressPage() {
       .filter(([k]) => k.startsWith(prefix))
       .map(([k, stat]) => ({ key: k.slice(prefix.length), label: label(k.slice(prefix.length)), stat }))
       .sort((a, b) => (order ? order.indexOf(a.key) - order.indexOf(b.key) : a.key.localeCompare(b.key)))
-  const streets = named('street:', (k) => STREETS[Number(k)] ?? k)
+  const streets = named('street:', (k) => (k === 'pre' ? 'Preflop' : (STREETS[Number(k)] ?? k)))
   const facing = named('facing:', (k) => (k === 'bet' ? 'Facing a bet or raise' : 'First to act or checked to'))
   const types = named('type:', (k) => k, MADE_TYPES)
   const spots = rows.map((r) => ({ key: r.spot.id, label: r.spot.name, stat: r.stat }))

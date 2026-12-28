@@ -271,6 +271,43 @@ class GTOpen(Engine):
             path.append(match[0])
         return path, raiser, freqs
 
+    def preflop_tree(self, min_prob=0.002, max_nodes=400):
+        """Every preflop decision of the solved game that is reached at least min_prob of the time.
+
+        Hands are the 169 classes in the engine's order (see web/src/lib/preflop.ts). "strategy"
+        and "evs" hold one list of 169 per action; "reach" is the acting player's.
+        """
+        nodes, todo = [], [[]]
+        while todo and len(nodes) < max_nodes:
+            path = todo.pop(0)
+            view = self._preflop_node(path)
+            if view["kind"] != "action":
+                continue
+            n = len(view["actions"])
+            evs = self._call("/api/preflop/action-evs", {"path": path})
+            evs = evs.get("result", evs).get("evs") or [0.0] * (n * 169)
+            split = lambda flat: [[_r(x) for x in flat[a * 169:(a + 1) * 169]] for a in range(n)]
+            ends = []
+            for i, act in enumerate(view["actions"]):
+                child = self._preflop_node(path + [i])
+                ends.append(child["kind"])
+                if child["kind"] == "action" and view["branch_probability"] * act["freq"] >= min_prob:
+                    todo.append(path + [i])
+            nodes.append({
+                "path": path,
+                "actor": view["actor_pos"],
+                "pot": _r(view["pot"], 2),
+                "invested": [_r(x, 2) for x in view["invested"]],
+                "live": view["live"],
+                "prob": _r(view["branch_probability"]),
+                "actions": [{"label": a["label"], "kind": a["kind"], "to": _r(a["to"], 2), "freq": _r(a["freq"]), "after": ends[i]}
+                            for i, a in enumerate(view["actions"])],
+                "strategy": split(view["strategy"]),
+                "evs": split(evs),
+                "reach": [_r(x) for x in view["reach"]],
+            })
+        return nodes
+
     def export_flop(self, path):
         exp = self._call("/api/preflop/export", {"path": path})
         return exp.get("result", exp)
