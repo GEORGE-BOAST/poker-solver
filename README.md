@@ -240,7 +240,10 @@ aws/fetch_solved.sh                           # copy results into library/solved
 ## Comparing with other solvers
 
 The Compare tab and `benchmark/reference.json` take numbers you read off another solver by
-eye and type in. Do not script, scrape or bulk-copy another product: most forbid it in their
+eye and type in. Study has an "Open in GTO Wizard" link beside each decision to save finding the
+spot by hand (`web/src/lib/wizard-link.ts`): an ordinary link you follow in your own signed-in
+browser. Their address format is undocumented and may change, and their games are not ours
+(six-handed, their own bet sizes), so it opens the nearest decision it can be sure exists. Do not script, scrape or bulk-copy another product: most forbid it in their
 terms, and nothing here does it.
 
 ## Licence and credits

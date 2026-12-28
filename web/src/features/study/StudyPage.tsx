@@ -10,6 +10,7 @@ import { Field, Input, Select } from '@/components/ui/field'
 import { Icon } from '@/components/ui/icon'
 import { KpiRow } from '@/components/ui/kpi'
 import { Num } from '@/components/ui/num'
+import { startingStack, wizardLink, type WizardLink } from '@/lib/wizard-link'
 import { Panel } from '@/components/ui/panel'
 import { Cards, PlayingCard } from '@/components/ui/playing-card'
 import { Segmented } from '@/components/ui/segmented'
@@ -174,7 +175,7 @@ function Browser({ rec, spotId, path, hand, type, onPath, onHand, onType }: { re
             <NodePanel rec={rec} node={node} onAct={(i) => onPath([...path, i])} />
             <HandPanel node={shown} cls={hand} />
             <TypesPanel node={node} board={board} type={type} onType={onType} />
-            <ComparePanel rec={rec} spotId={spotId} node={node} line={lineText(rec, byPath, path)} />
+            <ComparePanel rec={rec} spotId={spotId} node={node} line={lineText(rec, byPath, path)} link={wizardLink(rec.spot, startingStack(spotId), rec.board, path, byPath)} />
           </div>
         </div>
       ) : (
@@ -364,7 +365,27 @@ function RunoutReport({ rec, byPath, path, cards, onPath }: { rec: SolvedRecord;
 }
 
 /** Type in what another solver shows for this decision, to see how far apart the two are. */
-function ComparePanel({ rec, spotId, node, line }: { rec: SolvedRecord; spotId: string; node: TreeNode; line: string }) {
+const REACH = {
+  here: 'Opens this decision in their nearest game: six-handed, with the earlier seats folding.',
+  earlier: 'Opens the last decision before a bet, because their bet sizes are not ours. Follow the line from there.',
+  preflop: 'Opens before the first raise whose size may not be in their tree. Follow the line from there.',
+}
+
+/** A link to follow by hand, to read their numbers off and type them in below. */
+function WizardLinkRow({ link }: { link: WizardLink }) {
+  return (
+    <p className="mb-2 px-2 text-label text-muted-foreground">
+      <a href={link.href} target="_blank" rel="noopener noreferrer" className="link text-value">
+        Open in GTO Wizard
+      </a>
+      <span className="sr-only"> (opens in a new tab)</span>
+      <br />
+      {REACH[link.reach]}
+    </p>
+  )
+}
+
+function ComparePanel({ rec, spotId, node, line, link }: { rec: SolvedRecord; spotId: string; node: TreeNode; line: string; link?: WizardLink }) {
   const key = `${spotId}|${rec.board}|${pathKey(node.path)}`
   const saved = useComparisons().find((c) => c.key === key)
   const ours = useMemo(() => groupedFrequencies(node), [node])
@@ -386,12 +407,16 @@ function ComparePanel({ rec, spotId, node, line }: { rec: SolvedRecord; spotId: 
 
   if (!open && !saved)
     return (
-      <Button variant="ghost" autoFocus={closed} onClick={() => setOpen(true)}>
-        Compare this decision with another solver
-      </Button>
+      <div className="flex flex-col items-start gap-2">
+        <Button variant="ghost" autoFocus={closed} onClick={() => setOpen(true)}>
+          Compare this decision with another solver
+        </Button>
+        {link && <WizardLinkRow link={link} />}
+      </div>
     )
   return (
     <Panel title="Against another solver" actions={saved && !open ? <Button variant="ghost" autoFocus={closed} onClick={() => setOpen(true)}>Edit</Button> : undefined} footer={saved?.source && !open ? `Theirs: ${saved.source}` : undefined}>
+      {link && <WizardLinkRow link={link} />}
       <Table caption="Our whole-range frequencies against another solver's">
         <thead>
           <tr>
