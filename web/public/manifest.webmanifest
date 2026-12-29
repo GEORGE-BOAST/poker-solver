@@ -1,6 +1,6 @@
 {
-  "name": "Poker study",
-  "short_name": "Poker study",
+  "name": "Poker solver",
+  "short_name": "Poker solver",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0f1720",

@@ -1,4 +1,4 @@
-# Poker study
+# Poker solver
 
 A free, open-source study tool for no-limit hold'em: browse solved spots on a 13 by 13 range
 grid, drill them in a trainer that grades each answer against the solver, and review your own

@@ -67,6 +67,7 @@ export function reviewAfter(list: Review[], item: Omit<Review, 'due' | 'gap'>, g
 
 export const dueReviews = (p: Progress) => p.review.filter((r) => r.due <= p.asked).sort((a, b) => a.due - b.due)
 
+// Keeps the project's old name: renaming it would lose everyone's saved progress.
 const KEY = 'poker_study_v1'
 const empty: Progress = { stats: {}, groups: {}, mistakes: [], off: [], review: [], asked: 0 }
 const listeners = new Set<() => void>()

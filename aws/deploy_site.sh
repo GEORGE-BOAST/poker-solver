@@ -20,6 +20,7 @@ ACCOUNT=$(aws sts get-caller-identity --query Account --output text)
 (cd web && pnpm install --frozen-lockfile && pnpm build)
 
 cd infra
+# Keeps the old project name: the live state is in this bucket.
 STATE=poker-study-tfstate-$ACCOUNT
 if ! aws s3api head-bucket --bucket "$STATE" 2>/dev/null; then
   aws s3api create-bucket --bucket "$STATE" --create-bucket-configuration "LocationConstraint=$AWS_DEFAULT_REGION" >/dev/null
