@@ -51,7 +51,7 @@ class GTOpen(Engine):
     def start(self):
         if self._alive():  # reuse a server someone else started; never stop it
             return
-        binary = self.checkout / "target" / "release" / "gto-server"
+        binary = self.checkout / "target" / "release" / ("gto-server.exe" if os.name == "nt" else "gto-server")
         if not binary.exists():
             raise RuntimeError(f"GTOpen server not built: {binary}")
         env = dict(os.environ, PORT=str(self.port))

@@ -1,5 +1,5 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs'
-import { join } from 'node:path'
+import { join, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { expect, test } from 'vitest'
 
@@ -10,7 +10,7 @@ const files = (dir: string): string[] =>
     const path = join(dir, name)
     return statSync(path).isDirectory() ? files(path) : /\.tsx?$/.test(name) && !/\.test\./.test(name) ? [path] : []
   })
-const sources = files(root).map((path) => ({ path: path.slice(root.length), text: readFileSync(path, 'utf8') }))
+const sources = files(root).map((path) => ({ path: path.slice(root.length).split(sep).join('/'), text: readFileSync(path, 'utf8') }))
 const offenders = (pattern: RegExp, skip: (path: string) => boolean = () => false) =>
   sources.filter((s) => !skip(s.path) && pattern.test(s.text)).map((s) => s.path)
 
