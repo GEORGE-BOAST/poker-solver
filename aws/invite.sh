@@ -5,8 +5,8 @@
 #   aws/invite.sh --resend friend@example.com   (new temporary password)
 #   aws/invite.sh --remove friend@example.com
 set -euo pipefail
-cd "$(dirname "$0")/../infra"
-. "$(dirname "$0")/settings.sh"
+. "$(dirname "$0")/settings.sh"   # before the cd: $0 may be a relative path
+cd "$HERE/../infra"
 export AWS_DEFAULT_REGION=${REGION:-${SITE_REGION:-eu-west-2}}
 # Terraform cannot read a profile that signs in with "aws login" and then assumes a role, so
 # hand it short-lived keys from the CLI instead.
