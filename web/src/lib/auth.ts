@@ -16,6 +16,7 @@ interface AuthResult {
 }
 export type SignInStep = { done: true } | { done: false; challenge: 'new_password'; session: string }
 
+// Keeps the project's old name: renaming it would sign everyone out.
 const KEY = 'poker_study_session'
 const listeners = new Set<() => void>()
 let session: Session | null = read()

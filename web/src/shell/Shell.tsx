@@ -49,7 +49,7 @@ export function Shell() {
       </a>
       <header className="sticky top-0 z-20 border-b border-border bg-panel">
         <div className="mx-auto flex h-touch max-w-page items-stretch gap-2 px-3">
-          <span className="hidden items-center pr-3 font-semibold @compact:flex">Poker study</span>
+          <span className="hidden items-center pr-3 font-semibold @compact:flex">Poker solver</span>
           <nav ref={nav} aria-label="Areas" className="scroll-fade flex min-w-0 flex-1 items-stretch">
             {tabs.map((t) => (
               <Link

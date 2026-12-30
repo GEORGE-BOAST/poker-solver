@@ -1,4 +1,4 @@
-# Hosting for the poker study app: a private static site and a small read-only data API,
+# Hosting for the poker solver app: a private static site and a small read-only data API,
 # both behind one CloudFront address, with invite-only sign-in. Nothing here runs when idle.
 terraform {
   required_version = ">= 1.10"
@@ -14,7 +14,7 @@ terraform {
 }
 
 variable "region" { default = "eu-west-2" }
-variable "name" { default = "poker-study" }
+variable "name" { default = "poker-study" } # the old project name: it names live resources, so changing it replaces them
 variable "domain" {} # the address people use, such as poker.example.com
 variable "zone" {}   # its Route 53 zone, in this account
 
@@ -45,8 +45,8 @@ resource "aws_cognito_user_pool" "users" {
   admin_create_user_config {
     allow_admin_create_user_only = true
     invite_message_template {
-      email_subject = "Your poker study account"
-      email_message = "You have been invited to the poker study app.<br><br>Email: {username}<br>Temporary password: {####}<br><br>The password is everything after the colon, with no spaces. You will be asked to choose your own when you sign in."
+      email_subject = "Your poker solver account"
+      email_message = "You have been invited to the poker solver app.<br><br>Email: {username}<br>Temporary password: {####}<br><br>The password is everything after the colon, with no spaces. You will be asked to choose your own when you sign in."
       sms_message   = "{username} {####}"
     }
   }

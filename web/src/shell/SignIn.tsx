@@ -70,7 +70,7 @@ export function SignIn() {
     <div className="flex min-h-full items-center justify-center p-4">
       <form onSubmit={submit} className="panel-surface w-full max-w-form space-y-4 p-6">
         <div>
-          <h1 className="text-kpi font-semibold">Poker study</h1>
+          <h1 className="text-kpi font-semibold">Poker solver</h1>
           <p className="mt-1 text-muted-foreground">Invite only. Ask whoever sent you the link for an account.</p>
         </div>
         {note && <Alert>{note}</Alert>}
